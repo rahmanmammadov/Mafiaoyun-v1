@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@layer base {
+  /* --- 1. DEFAULT THEME (Bold, Premium, Dark) --- */
+  :root {
+    --bg-main: #0f172a;       /* Slate 950 */
+    --bg-card: #1e293b;       /* Slate 800 */
+    --text-main: #f8fafc;     /* Slate 50 */
+    --text-muted: #94a3b8;    /* Slate 400 */
+    --primary: #3b82f6;       /* Blue 500 */
+    --accent: #6366f1;        /* Indigo 500 */
+    --border-color: #334155;  /* Slate 700 */
+    --border-width: 2px;
+    --radius: 1rem;
+    --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    --font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* --- 2. NEON GAMING (Cyberpunk) --- */
+  [data-theme="neon"] {
+    --bg-main: #050505;
+    --bg-card: #0a0a0a;
+    --text-main: #e0f2fe;
+    --text-muted: #0ea5e9;
+    --primary: #d946ef;       /* Fuschia */
+    --accent: #06b6d4;        /* Cyan */
+    --border-color: #d946ef;
+    --border-width: 1px;
+    --radius: 0.25rem;
+    --shadow: 0 0 20px rgba(217, 70, 239, 0.3);
+    --font-family: 'Courier New', monospace; /* Tech feel */
+  }
+
+  /* --- 3. MINIMAL BRUTALIST (High Contrast) --- */
+  [data-theme="brutalist"] {
+    --bg-main: #d4d4d8;       /* Zinc 300 */
+    --bg-card: #ffffff;
+    --text-main: #000000;
+    --text-muted: #52525b;
+    --primary: #000000;
+    --accent: #27272a;
+    --border-color: #000000;
+    --border-width: 3px;
+    --radius: 0px;            /* Sharp edges */
+    --shadow: 6px 6px 0px 0px #000000; /* Hard shadow */
+    --font-family: 'Arial Black', sans-serif;
+  }
+
+  /* --- 4. PREMIUM GLASS (Soft & Blur) --- */
+  [data-theme="glass"] {
+    --bg-main: #0f172a;       /* Dark Blue base */
+    --bg-card: rgba(255, 255, 255, 0.05); /* Translucent */
+    --text-main: #ffffff;
+    --text-muted: #cbd5e1;
+    --primary: #818cf8;
+    --accent: #c084fc;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --border-width: 1px;
+    --radius: 1.5rem;
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-family);
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+}
+
+/* --- SEMANTIC UTILITY CLASSES --- */
+@layer components {
+  /* Layout */
+  .app-bg {
+    @apply min-h-screen bg-[var(--bg-main)] text-[var(--text-main)] transition-colors duration-500 relative overflow-hidden;
+  }
+  
+  /* Cards */
+  .card-base {
+    background-color: var(--bg-card);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px); /* For Glass theme */
+    @apply transition-all duration-300;
+  }
+
+  /* Inputs */
+  .input-field {
+    background-color: var(--bg-main);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius);
+    color: var(--text-main);
+    @apply w-full px-4 py-4 text-lg outline-none transition-all focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)];
+  }
+
+  /* Buttons */
+  .btn-primary {
+    background-color: var(--primary);
+    color: white; /* Always white for contrast on primary */
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    @apply w-full py-4 shadow-lg transition-transform active:scale-95 hover:brightness-110 flex items-center justify-center gap-2;
+  }
+
+  .btn-primary:disabled {
+    @apply opacity-50 cursor-not-allowed grayscale;
+  }
+
+  /* Specific Brutalist Override for buttons */
+  [data-theme="brutalist"] .btn-primary {
+    border: 3px solid black;
+    color: white;
+    box-shadow: 4px 4px 0px 0px black;
+  }
+  [data-theme="brutalist"] .btn-primary:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px black;
+  }
+  
+  /* Neon Override */
+  [data-theme="neon"] .btn-primary {
+    box-shadow: 0 0 15px var(--primary);
+    text-shadow: 0 0 5px white;
+    border: 1px solid var(--primary);
+    background-color: transparent;
+    color: var(--primary);
+  }
+  [data-theme="neon"] .btn-primary:hover {
+    background-color: var(--primary);
+    color: black;
+  }
+
+  /* Typography */
+  .text-gradient {
+    background: linear-gradient(to right, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
