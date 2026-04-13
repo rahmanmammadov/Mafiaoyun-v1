@@ -1,0 +1,6 @@
+# 1. Delete the old build and create a fresh one
+npm run build
+
+# 2. Push the new build to the internet
+firebase deploy
+
